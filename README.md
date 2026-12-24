@@ -1,44 +1,42 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:121212,100:1E1E1E&height=180&section=header&text=Mihonk&fontSize=44&fontColor=BB86FC&animation=fadeIn&fontAlignY=38&desc=Developer%20%7C%20Code%20Explorer&descAlignY=60&descSize=16&descColor=03DAC6" width="100%" />
+
+<img src="./header.svg" width="420" alt="Mihonk, Developer and Code Explorer" />
+
+**[💻 Website](https://mihonk.github.io/dukung/)**
+
 </div>
+
+<h3 align="center">Tech Stack &amp; Tools</h3>
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1200&color=03DAC6&center=true&vCenter=true&width=720&lines=Dio%2C+posso+avere+un+portatile%3F;Anche+se+usato%2C+almeno+che+non+muoia+troppo+presto." alt="Typing SVG" />
+<img src="./tech.svg" width="420" alt="HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind, Node.js, Python, Git, GitHub, VS Code" />
 </div>
 
----
+<h3 align="center">GitHub Statistics</h3>
 
-### `// Chi Sono`
-
-```yaml
-utente: "Mihonk"
-stato: "In cerca di un laptop resistente 💻"
-motto: "Dio, posso avere un portatile? Anche se usato, almeno che non muoia troppo presto."
-focus:
-  - "Web & Backend Development"
-  - "Clean Code & Problem Solving"
-  - "Open Source Exploration"
-```
-
----
-
-### `// Tech Stack & Strumenti`
-
+<!--STATS-->
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind,nodejs,python,git,github,vscode&theme=dark" />
+  <img height="170em" src="https://github-readme-stats.vercel.app/api?username=Mihonk&show_icons=true&include_all_commits=true&bg_color=2a2859&title_color=f5f2ff&text_color=f5f2ff&icon_color=f5f2ff&border_color=bb86fc" alt="GitHub stats" />
+  <img height="170em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Mihonk&layout=compact&langs_count=6&bg_color=2a2859&title_color=f5f2ff&text_color=f5f2ff&icon_color=f5f2ff&border_color=bb86fc" alt="Top languages" />
 </div>
-
----
-
-### `// Statistiche GitHub`
-
-<div align="center">
-  <img height="170em" src="https://github-readme-stats.vercel.app/api?username=Mihonk&show_icons=true&bg_color=1E1E1E&title_color=BB86FC&icon_color=03DAC6&text_color=E0E0E0&border_color=2C2C2C&include_all_commits=true&count_private=true" />
-  <img height="170em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Mihonk&layout=compact&langs_count=6&bg_color=1E1E1E&title_color=BB86FC&text_color=E0E0E0&border_color=2C2C2C" />
-</div>
+<!--/STATS-->
 
 ---
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:121212,100:1E1E1E&height=100&section=footer" width="100%" />
+
+<img src="./donasi.svg" width="420" alt="Misi: Satu Laptop Tahan Begadang" />
+
+**[☕ Dukung lewat SociaBuzz](https://sociabuzz.com/mihonk/tribe)**
+
 </div>
+
+<details>
+<summary><b>🐍 Snake</b></summary>
+<div align="center"><img src="./snake.svg" width="420" alt="Animasi game Snake" /><br><a href="https://mihonk.github.io/dukung/">🎮 Mainkan versi interaktif</a></div>
+</details>
+
+<details>
+<summary><b>🕒 Jam &amp; Kalender</b></summary>
+<div align="center"><img src="./jam.svg" width="420" alt="Jam" /><br><img src="./kalender.svg" width="420" alt="Kalender bulan ini" /></div>
+</details>
