@@ -1,5 +1,6 @@
 """Membuat dasbor profil (kartu.svg dan kartu-hp.svg) sesuai waktu WIB dan data GitHub."""
-import calendar, json, math, os, urllib.request
+import calendar, json, math, os, random, urllib.request
+from collections import deque
 from datetime import datetime, timedelta, timezone
 from html import escape
 
@@ -211,15 +212,90 @@ def kalender(w, t):
             out += teks(x, y, d, 13, "#111" if ini else None)
     return out
 
+def main_ular(kol, baris, seed, langkah=450):
+    """Simulasi: ular mencari makanan acak (BFS) tanpa menjebak dirinya sendiri."""
+    rng = random.Random(seed)
+    def tetangga(p):
+        arah = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+        rng.shuffle(arah)
+        for dx, dy in arah:
+            x, y = p[0] + dx, p[1] + dy
+            if 0 <= x < kol and 0 <= y < baris:
+                yield x, y
+    def cari(awal, tujuan, tutup):
+        asal, antre = {awal: None}, deque([awal])
+        while antre:
+            p = antre.popleft()
+            if p == tujuan:
+                jalur = []
+                while p != awal:
+                    jalur.append(p)
+                    p = asal[p]
+                return jalur[::-1]
+            for q in tetangga(p):
+                if q not in asal and q not in tutup:
+                    asal[q] = p
+                    antre.append(q)
+    def maju(badan, q, makan):
+        baru = [q] + badan
+        if q != makan:
+            baru.pop()
+        return baru
+    def aman(badan):          # kepala masih bisa mengejar ekor
+        return cari(badan[0], badan[-1], set(badan[1:-1])) is not None
+    def makanan_baru(badan):
+        return rng.choice([(x, y) for x in range(kol) for y in range(baris) if (x, y) not in badan])
+    awal = [(3, baris // 2), (2, baris // 2), (1, baris // 2)]
+    badan = awal[:]
+    makan = makanan_baru(badan)
+    frame, lapar = [(badan, makan)], 0
+    while len(frame) < langkah and len(badan) < kol * baris // 4:
+        pilih = None
+        jalur = cari(badan[0], makan, set(badan[:-1]))
+        if jalur:             # coba dulu di bayangan: setelah makan masih aman?
+            bayang = badan
+            for q in jalur:
+                bayang = maju(bayang, q, makan)
+            if aman(bayang):
+                pilih = jalur[0]
+        if pilih is None or lapar > kol * baris:
+            opsi = [q for q in tetangga(badan[0]) if q not in badan[:-1]]
+            if not opsi:
+                break
+            pilih = next((q for q in opsi if aman(maju(badan, q, makan))), opsi[0])
+        makan_kini = pilih == makan
+        badan = maju(badan, pilih, makan)
+        lapar = 0 if makan_kini else lapar + 1
+        if makan_kini:
+            makan = makanan_baru(badan)
+        frame.append((badan, makan))
+    return frame
+
 def snake(w, t):
-    x1, y1, x2, y2 = 36, 62, w - 36, t - 30
-    a, b, c = x1 + (x2-x1)*.72, x1 + (x2-x1)*.28, y1 + (y2-y1)/2
-    rute = f"M{x1} {y1}H{a:.0f}V{c:.0f}H{b:.0f}V{y2}H{x2}V{y2-14}H{x1}Z"
-    badan = "".join(f'<rect x="-6" y="-6" width="12" height="12" fill="{INK}"><animateMotion dur="10s" begin="-{10 - k*0.16:.2f}s" repeatCount="indefinite" path="{rute}"/></rect>' for k in range(8))
-    return (teks(w/2, 32, "Snake 🐍", 18)
-        + f'<rect x="18" y="46" width="{w-36}" height="{t-62}" rx="8" fill="none" stroke="{POP}" stroke-width="5"/>'
-        + f'<rect x="{x2-20}" y="{y1-5}" width="10" height="10" fill="{POP}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>'
-        + badan)
+    s = 12
+    kol, baris = int((w - 36) // s), int((t - 62) // s)
+    x0, y0 = (w - kol * s) / 2, 46 + (t - 62 - baris * s) / 2
+    frame = main_ular(kol, baris, f"{now:%Y%m%d%H}-{kol}")   # rute baru tiap jam
+    n = len(frame)
+    anim = f'dur="{n * .14:.2f}s" repeatCount="indefinite" calcMode="discrete"'
+    def gerak(attr, nilai):   # hanya simpan saat nilainya berubah
+        k = [i for i in range(n) if i == 0 or nilai[i] != nilai[i-1]]
+        return (f'<animate attributeName="{attr}" {anim} keyTimes="{";".join(f"{i/n:.5f}" for i in k)}" '
+                f'values="{";".join(f"{nilai[i]:g}" for i in k)}"/>')
+    out = (teks(w/2, 32, "Snake 🐍", 18)
+        + kotak(x0-4, y0-4, kol*s+8, baris*s+8, "none", 6, 3))
+    sel = {}
+    for i, (badan, _) in enumerate(frame):
+        for p in badan[1:]:
+            sel.setdefault(p, [0] * n)[i] = 1
+    for (x, y), v in sorted(sel.items()):
+        out += f'<rect x="{x0+x*s+1:g}" y="{y0+y*s+1:g}" width="10" height="10" rx="2" fill="{POP}" opacity="{v[0]}">{gerak("opacity", v)}</rect>'
+    for bagian, warna, ukuran, geser in [(1, "#ff4d4d", 8, 2), (0, INK, 12, 0)]:
+        titik = [f[1] if bagian else f[0][0] for f in frame]
+        xs = [x0 + p[0]*s + geser for p in titik]
+        ys = [y0 + p[1]*s + geser for p in titik]
+        out += f'<rect x="{xs[0]:g}" y="{ys[0]:g}" width="{ukuran}" height="{ukuran}" rx="3" fill="{warna}">{gerak("x", xs)}{gerak("y", ys)}</rect>'
+    return out
 
 # ---------- susunan: (fungsi, x, y, lebar, tinggi) ----------
 def simpan(nama, lebar, tinggi, susunan):
